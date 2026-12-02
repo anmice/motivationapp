@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motivation App</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#070707;--card:rgba(255,255,255,.06);--text:#f3d98b;--muted:#a58c4a;--line:rgba(232,196,90,.28);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 8%,rgba(232,196,90,.34),transparent 45%),radial-gradient(circle at 90% 88%,rgba(184,134,43,.3),transparent 45%),var(--bg);background-attachment:fixed;color:var(--text);font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;justify-content:center;padding:20px 16px}
+.app{width:100%;max-width:440px;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px}
+.top b{color:var(--text);font-size:18px;font-weight:600}
+.hero{touch-action:pan-x;user-select:none;position:relative;overflow:hidden;border-radius:28px;padding:32px 26px 28px;color:#f3d98b;min-height:360px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.03));backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);box-shadow:0 20px 50px -20px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,236,170,.35);border:1px solid rgba(232,196,90,.4)}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(232,196,90,.45),transparent 70%)}
+.tag{align-self:flex-start;background:rgba(212,175,55,.16);border:1px solid rgba(212,175,55,.5);color:#d4af37;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:500;position:relative;z-index:1}
+.emoji{font-size:64px;line-height:1;margin:18px 0 6px;position:relative;z-index:1}
+.q{font-family:"Playfair Display",Georgia,serif;background:linear-gradient(135deg,#fff3c4,#e8c45a 55%,#b8862b);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:26px;line-height:1.35;font-weight:600;margin:0;position:relative;z-index:1;letter-spacing:-.2px}
+.sub{font-size:15px;line-height:1.6;opacity:.92;margin:12px 0 0;position:relative;z-index:1}
+.foot{font-size:13px;opacity:.85;margin-top:20px;position:relative;z-index:1}
+.float{position:absolute;font-size:22px;opacity:.55;animation:fl 6s ease-in-out infinite;z-index:0}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){.float{animation:none}}
+.streak{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.sh{display:flex;align-items:center;gap:14px}.sh>div:first-child{flex:1}
+.sn{font-size:22px;font-weight:600;color:#e8c45a}.sn small{font-size:13px;font-weight:500;color:var(--muted)}
+.sm{font-size:12px;color:var(--muted);margin-top:2px}
+.ss{text-align:center}.ss b{display:block;font-size:18px;color:#e8c45a}.ss span{font-size:11px;color:var(--muted)}
+.dts{display:flex;justify-content:space-between;margin-top:14px}
+.dt{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:var(--muted)}
+.dt i{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;font-weight:600;color:#1a1303}
+.dt.on i{background:linear-gradient(135deg,#fff3c4,#e8c45a 60%,#b8862b);border-color:transparent}
+.row{display:flex;gap:10px}
+button{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);flex:1;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:14px;font-weight:500;padding:14px;border-radius:16px;cursor:pointer}
+button.p{background:var(--text);color:var(--bg);border-color:var(--text)}
+button:active{transform:scale(.98)}
+.next{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.next b{color:var(--text);font-weight:600}
+.prev{display:flex;justify-content:center;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.prev input{font:inherit;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.spons{display:flex;align-items:center;gap:12px;text-decoration:none;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:14px 16px;color:var(--text)}
+.spons .st{flex:1;font-size:14px;line-height:1.4}
+.spons .st small{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:2px}
+.spons .go{font-size:13px;font-weight:600;color:var(--bg);background:var(--text);border-radius:12px;padding:8px 14px;white-space:nowrap}
+.spons:active{transform:scale(.98)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><div><b id="greet">Hello</b><div id="date"></div></div></div>
+  <div class="hero" id="hero"></div>
+  <div class="streak" id="streak"></div>
+  <div class="row"><button id="copy">Copy</button><button id="share">Share</button></div>
+  <div class="next" id="next"></div>
+  <a class="spons" id="spons" href="https://asiafilm.org/4/bc46c09a89b335adbc38feaf12d28acd" target="_blank" rel="noopener noreferrer sponsored"><div class="st"><small>Sponsored</small>Discover something new while you're here</div><span class="go">Open ↗</span></a>
+  <div class="prev">Preview a date <input type="date" id="pd"> <button id="reset" style="flex:none;padding:6px 10px;font-size:12px;border-radius:10px">Today</button></div>
+</div>
+<script>
+const Q=["Small steps every day still move you forward.","You don’t need to be perfect, just consistent.","Today is a fresh page. Write something you’re proud of.","Start where you are. Use what you have.","Discipline is choosing what you want most over what you want now.","One good hour can change the whole day.","Your only competition is who you were yesterday.","Hard days build strong people.","Dream big, begin small, keep going.","Don’t wait for motivation. Build momentum.","Progress, not perfection.","The best time to start was earlier. The second best is now.","You’ve survived every hard day so far. Keep going.","Focus on the next right step, not the whole staircase.","Be patient with yourself. Growth is quiet.","Energy flows where attention goes.","A calm mind makes brave decisions.","Do it tired. Do it scared. Just do it.","Your habits are votes for the person you’re becoming.","Make today count, even a little.","Believe in the effort, the result will follow.","Doubt kills more dreams than failure ever will.","Let your goals be louder than your excuses.","Rest if you must, but never quit.","You are capable of more than you think.","Turn “someday” into “today.”","Every expert was once a beginner.","Courage is taking the step while still afraid.","Good things take time. Keep showing up.","Your future self is watching. Make them proud.","Be the reason someone smiles today.","Gratitude turns enough into plenty.","Failure is feedback, not a final verdict.","Work in silence. Let success make the noise.","Choose growth over comfort.","Kindness is strength in its softest form.","Finish what you start, one task at a time.","A little progress each day adds up to big results.","You are allowed to start over as many times as it takes.","The harder the climb, the better the view.","Trust the process, even when it’s slow.","Protect your peace, pursue your purpose.","Today’s effort is tomorrow’s confidence.","Keep your head up and your standards higher.","Smile. It changes your day and others’.","Create the life you’re excited to wake up to.","Don’t count the days. Make the days count.","What you do daily matters more than what you do occasionally.","Stay curious, stay humble, stay hungry.","You’re closer than you were yesterday.","Fall seven times, rise eight.","Be so good they can’t ignore your effort.","Plant the seed today. The shade comes later.","Your pace is your own. Just don’t stop.","Clear mind, full heart, go.","Strong people ask for help too.","Make a plan, then make it happen.","Every sunrise is a new chance.","Be brave enough to be a beginner.","Success is many small wins stacked together.","Breathe. You’ve got this."];
+const F={"01-01":["🎆","Happy New Year!","May this year bring you health, joy and the courage to chase every goal."],"01-13":["🔥","Happy Lohri!","Warm wishes for a bright and joyful harvest festival."],"01-14":["🪁","Happy Makar Sankranti & Pongal!","May your life soar high like a kite, sweet and full of happiness."],"01-26":["🇮🇳","Happy Republic Day!","Proud to be Indian. Jai Hind!"],"02-14":["❤️","Happy Valentine’s Day!","Spread love, starting with yourself."],"03-08":["🌸","Happy Women’s Day!","Here’s to strength, grace and limitless dreams."],"04-14":["🌾","Happy Baisakhi!","Wishing you a harvest of happiness and prosperity."],"05-01":["🛠️","Happy Maharashtra Day & Labour Day!","Salute to every hard-working hand."],"06-21":["🧘","Happy Yoga Day!","Balance your body, calm your mind."],"08-15":["🇮🇳","Happy Independence Day!","Freedom is a gift. Celebrate it with pride. Jai Hind!"],"09-05":["📚","Happy Teachers’ Day!","Thank you to everyone who lights the way."],"10-02":["🕊️","Gandhi Jayanti","Be the change you wish to see."],"11-14":["🎈","Happy Children’s Day!","Keep the child in you alive."],"12-25":["🎄","Merry Christmas!","Wishing you peace, love and warm moments."],"12-31":["🥂","Happy New Year’s Eve!","Thank you for this year. Ready for a brighter one?"]};
+const M={"2027-03-06":["🔱","Happy Mahashivratri!","Om Namah Shivaya. May you find strength and inner peace."],"2027-03-10":["🌙","Eid Mubarak!","May your day be filled with blessings, joy and sweetness."],"2027-03-22":["🎨","Happy Holi!","May your life be as colorful as the festival of colors!"],"2027-03-26":["✝️","Good Friday","A day of reflection, grace and gratitude."],"2027-03-28":["🐣","Happy Easter!","Wishing you new beginnings and hope."],"2027-04-07":["🌼","Happy Gudi Padwa & Ugadi!","Wishing you a prosperous and joyful new year."],"2027-04-15":["🏹","Happy Ram Navami!","Jai Shri Ram. May virtue guide your path."],"2027-05-17":["🌙","Eid al-Adha Mubarak!","Wishing you generosity, peace and happiness."],"2027-05-20":["☸️","Happy Buddha Purnima!","May peace and compassion fill your heart."],"2027-08-19":["🧵","Happy Raksha Bandhan!","To the bond that’s love, care and endless teasing."],"2027-08-26":["🦚","Happy Janmashtami!","Hare Krishna! May joy and wisdom be with you."],"2027-09-05":["🐘","Ganpati Bappa Morya!","Happy Ganesh Chaturthi. May obstacles vanish from your path."],"2027-10-19":["🏹","Happy Dussehra!","May good always win over evil in your life."],"2027-10-29":["🪔","Happy Diwali!","May the festival of lights fill your life with joy, wealth and glow."],"2027-11-15":["🙏","Happy Guru Nanak Jayanti!","Wishing you peace, service and gratitude."]};
+const P=[["#050505","#3b2d09"],["#0a0a0a","#4a3a0c"],["#000","#33270a"],["#0d0d0d","#5a4614"],["#050505","#42330b"],["#000","#4d3d10"],["#0a0a0a","#3b2d09"],["#050505","#5a4614"],["#000","#42330b"],["#0d0d0d","#4a3a0c"],["#050505","#33270a"],["#000","#5a4614"]];
+const $=id=>document.getElementById(id);
+let sel=null,off=0;
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const fest=d=>M[iso(d)]||F[iso(d).slice(5)]||null;
+const doy=d=>Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
+function render(){
+  const d=sel?new Date(sel+"T12:00:00"):new Date();
+  const h=new Date().getHours();
+  $("greet").textContent=h<12?"Good morning":h<17?"Good afternoon":h<21?"Good evening":"Good night";
+  $("date").textContent=d.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const p=P[d.getMonth()];
+  const hero=$("hero");hero.style.setProperty("--a",p[0]);hero.style.setProperty("--b",p[1]);
+  const f=fest(d);
+  const fl="";
+  if(f){
+    hero.innerHTML=`${fl}<div class="tag">🎊 Today’s celebration</div><div><div class="emoji">${f[0]}</div><h2 class="q">${f[1]}</h2><p class="sub">${f[2]}</p></div><div class="foot">With love, Motivation App</div>`;
+  }else{
+    const qd=sel?d:new Date(Date.now()+3*36e5);
+    const q=Q[(doy(qd)+off)%Q.length];
+    hero.innerHTML=`${fl}<div class="tag">Today’s motivation</div><p class="q">“${q}”</p><div class="foot">⬆️ Swipe up for another</div>`;
+  }
+  streak();
+  const n=next(d);
+  $("next").innerHTML=n?`<span>Next festival</span><b>${n[1]} ${n[2]}</b><span>${n[0]}d</span>`:"";
+}
+function next(d){
+  for(let i=1;i<=366;i++){
+    const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i,12);
+    const f=fest(x);
+    if(f)return [i,f[0]+" "+f[1].replace(/^Happy |!$/g,""),""];
+  }
+  return null;
+}
+function streak(){
+  let s={last:"",streak:0,best:0,total:0,days:[]};
+  try{s=Object.assign(s,JSON.parse(localStorage.getItem("ds")||"{}"))}catch(e){}
+  const t=new Date(),td=iso(t),yd=iso(new Date(t.getFullYear(),t.getMonth(),t.getDate()-1));
+  if(s.last!==td){s.streak=s.last===yd?s.streak+1:1;s.best=Math.max(s.best,s.streak);s.total++;s.days=s.days.concat(td).slice(-30);s.last=td;try{localStorage.setItem("ds",JSON.stringify(s))}catch(e){}}
+  const L="SMTWTFS";let dots="";
+  for(let i=6;i>=0;i--){const x=new Date(t.getFullYear(),t.getMonth(),t.getDate()-i),on=s.days.includes(iso(x));dots+=`<div class="dt${on?" on":""}"><i>${on?"✓":""}</i><span>${L[x.getDay()]}</span></div>`}
+  const m={3:"3 days strong!",7:"One full week! 🎉",14:"Two weeks, amazing!",30:"30 days, a true habit!",50:"50 days, unstoppable!",100:"100 days, legendary!",365:"A whole year! 👑"}[s.streak]||"Keep it going, come back tomorrow.";
+  $("streak").innerHTML=`<div class="sh"><div><div class="sn">🔥 ${s.streak}<small> day streak</small></div><div class="sm">${m}</div></div><div class="ss"><b>${s.best}</b><span>Best</span></div><div class="ss"><b>${s.total}</b><span>Total days</span></div></div><div class="dts">${dots}</div>`;
+}
+const txt=()=>$("hero").innerText.replace(/\n+/g,"\n");
+const H=$("hero");let y0=null,lw=0;
+function swipe(){off++;render();H.animate([{transform:"translateY(50px)",opacity:0},{transform:"none",opacity:1}],{duration:320,easing:"ease-out"})}
+H.addEventListener("touchstart",e=>{y0=e.touches[0].clientY},{passive:true});
+H.addEventListener("touchend",e=>{if(y0===null)return;const dy=e.changedTouches[0].clientY-y0;y0=null;if(dy<-50)swipe()},{passive:true});
+H.addEventListener("wheel",e=>{if(e.deltaY>30&&Date.now()-lw>600){lw=Date.now();swipe()}},{passive:true});
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(txt());$("copy").textContent="Copied ✓"}catch(e){$("copy").textContent="Select & copy"}setTimeout(()=>$("copy").textContent="Copy",1500)};
+$("share").onclick=async()=>{try{if(navigator.share)await navigator.share({text:txt()});else $("copy").click()}catch(e){}};
+$("pd").onchange=e=>{sel=e.target.value||null;off=0;render()};
+$("reset").onclick=()=>{sel=null;off=0;$("pd").value="";render()};
+setInterval(()=>{if(!sel)render()},60000);
+render();
+</script>
+</body>
+</html>
